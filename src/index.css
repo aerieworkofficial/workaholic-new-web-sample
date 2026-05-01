@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  
+  --color-brand-bg: #0d0008;
+  --color-brand-primary: #7b1f3a;
+  --color-brand-gold: #f4a61d;
+  --color-brand-red: #e63946;
+  --color-card-bg: #130010;
+  --color-text-main: #fdfaf6;
+  --color-text-muted: #9a8a7a;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-text-main font-sans selection:bg-brand-gold selection:text-black antialiased;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-widest uppercase;
+  }
+}
+
+@layer utilities {
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(244, 166, 29, 0.5);
+  }
+  
+  .border-glass {
+    border: 1px solid rgba(244, 166, 29, 0.15);
+  }
+
+  .grain {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.1;
+    z-index: 50;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .card-3d-tilt {
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.3s ease;
+  }
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  width: 12px;
+  height: 12px;
+  background: #f4a61d;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.05s ease-out;
+  box-shadow: 0 0 20px #f4a61d;
+}
+
+.custom-cursor-follower {
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(244, 166, 29, 0.3);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease-out;
+}
+
+/* Page Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0d0008;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-bar {
+  width: 250px;
+  height: 1px;
+  background: rgba(244, 166, 29, 0.1);
+  margin-top: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-progress {
+  position: absolute;
+  height: 100%;
+  background: #f4a61d;
+  width: 0%;
+  animation: load 1.5s forwards cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes load {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Marquee Typography */
+.marquee-text {
+  @apply font-display text-2xl tracking-[0.2em] uppercase text-brand-gold opacity-80;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
